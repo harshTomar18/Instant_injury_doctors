@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-body);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--ease-fast);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.6em;
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  line-height: 1.22;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Reusable Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-teal-500) 0%, #009489 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #00a89b 0%, var(--color-teal-600) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 180, 166, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-coral {
+  background-color: var(--color-coral-500);
+  color: var(--color-white);
+}
+
+.btn-coral:hover {
+  background-color: var(--color-coral-600);
+  transform: translateY(-1px);
+}
+
+.btn-outline-white {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-white);
+}
+
+.btn-outline-teal {
+  background-color: transparent;
+  color: var(--color-teal-600);
+  border-color: var(--color-teal-500);
+}
+
+.btn-outline-teal:hover {
+  background-color: var(--color-teal-500);
+  color: var(--color-white);
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
+.btn-lg {
+  padding: 15px 30px;
+  font-size: 16px;
+}
+
+/* Section Eyebrow & Headers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: var(--color-teal-100);
+  color: var(--color-teal-700);
+  margin-bottom: 14px;
+}
+
+.eyebrow--dark {
+  background-color: rgba(0, 180, 166, 0.16);
+  color: #5eead4;
+  border: 1px solid rgba(0, 180, 166, 0.32);
+}
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.section-header h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 16.5px;
+  color: var(--color-text-body);
+  margin-bottom: 0;
+}
+
+.text-teal {
+  color: var(--color-teal-500);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

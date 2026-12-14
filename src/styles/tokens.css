@@ -1,0 +1,67 @@
+:root {
+  /* Brand Navy */
+  --color-navy-950: #061529;
+  --color-navy-900: #0a1f3c;
+  --color-navy-800: #10284a;
+  --color-navy-700: #1a365d;
+  --gradient-brand-dark: linear-gradient(
+    165deg,
+    rgba(0, 131, 121, 0.84) 0%,
+    rgba(11, 44, 74, 0.92) 54%,
+    rgba(6, 21, 41, 0.97) 100%
+  );
+
+  /* Brand Teal / Mint */
+  --color-teal-500: #00b4a6;
+  --color-teal-600: #008379;
+  --color-teal-700: #007a72;
+  --color-teal-400: #00aaa0;
+  --color-teal-50: #f3fffe;
+  --color-teal-100: #e8f9f8;
+  --color-teal-alpha: rgba(0, 180, 166, 0.14);
+
+  /* Urgent / Accent Coral & Logo Amber */
+  --color-coral-500: #ff5c45;
+  --color-coral-600: #e04430;
+  --color-amber-500: #f59e0b;
+
+  /* Neutrals & Surfaces */
+  --color-white: #ffffff;
+  --color-bg-light: #f7f9fb;
+  --color-bg-subtle: #f0f5fa;
+  --color-border: #dce4f1;
+  --color-border-light: #eef2f6;
+  --color-text-primary: #0a1f3c;
+  --color-text-body: #3d4f63;
+  --color-text-muted: #64748b;
+  --color-text-light: #9aaabb;
+  --color-star: #f59e0b;
+
+  /* Typography */
+  --font-heading: 'Montserrat', 'DM Sans', sans-serif;
+  --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --section-py: 80px;
+  --section-py-sm: 56px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(10, 31, 60, 0.04), 0 2px 6px rgba(10, 31, 60, 0.03);
+  --shadow-sm: 0 2px 6px rgba(10, 31, 60, 0.04), 0 8px 20px rgba(10, 31, 60, 0.05);
+  --shadow-md: 0 6px 16px rgba(10, 31, 60, 0.06), 0 16px 36px rgba(10, 31, 60, 0.08);
+  --shadow-lg: 0 12px 28px rgba(10, 31, 60, 0.1), 0 24px 54px rgba(10, 31, 60, 0.14);
+  --shadow-teal: 0 8px 22px rgba(0, 180, 166, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  /* Transitions */
+  --ease-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
