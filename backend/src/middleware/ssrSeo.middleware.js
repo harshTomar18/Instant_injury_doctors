@@ -12,6 +12,16 @@ import { escapeHtml } from '../utils/sanitizeHtml.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_INDEX = path.resolve(__dirname, '../../../dist/index.html');
+let cachedIndexHtml = null;
+const seoResponseCache = new Map();
+const SEO_CACHE_TTL_MS = 30 * 1000;
+
+async function getDistIndexHtml() {
+  if (env.isProd && cachedIndexHtml) return cachedIndexHtml;
+  const html = await fs.readFile(DIST_INDEX, 'utf8');
+  if (env.isProd) cachedIndexHtml = html;
+  return html;
+}
 
 const STATIC_PAGE_DEFAULTS = {
   home: {
@@ -446,8 +456,18 @@ export async function ssrSeoMiddleware(req, res, next) {
   }
 
   try {
-    const html = await fs.readFile(DIST_INDEX, 'utf8');
-    const seo = await resolveSeoForPath(req.path);
+    const html = await getDistIndexHtml();
+    const cacheKey = normalizePathname(req.path);
+    const now = Date.now();
+    const cached = seoResponseCache.get(cacheKey);
+    let seo;
+    if (cached && cached.expiresAt > now) {
+      seo = cached.seo;
+    } else {
+      seo = await resolveSeoForPath(req.path);
+      if (seoResponseCache.size > 500) seoResponseCache.clear();
+      seoResponseCache.set(cacheKey, { seo, expiresAt: now + SEO_CACHE_TTL_MS });
+    }
     const enriched = injectSeoIntoHtml(html, seo);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.send(enriched);

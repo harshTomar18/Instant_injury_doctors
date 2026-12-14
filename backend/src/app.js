@@ -132,7 +132,7 @@ export function createApp() {
   app.use(redirectExecutionMiddleware);
 
   // Production static + SSR SEO injection
-  app.use(express.static(DIST_DIR, { index: false, maxAge: '1d' }));
+  app.use(express.static(DIST_DIR, { index: false, maxAge: '30d' }));
   app.use(ssrSeoMiddleware);
 
   app.use('/api', notFoundHandler);
