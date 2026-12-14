@@ -238,17 +238,19 @@ function buildSsrBodyHtml({ isAdmin, settings, h1, description, bodyParagraphs =
       : '';
 
   return `
-  <header>
-    <a href="/">${safeSite}</a>
-    <nav aria-label="Main navigation">${navLinks}</nav>
-  </header>
-  <main>
-    <h1>${safeH1}</h1>
-    ${safeDesc ? `<p>${safeDesc}</p>` : ''}
-    ${parasHtml}
-    ${bodyHtml ? `<div>${bodyHtml}</div>` : ''}
-    ${faqsHtml}
-  </main>`;
+  <div data-ssr-seo="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
+    <header>
+      <a href="/">${safeSite}</a>
+      <nav aria-label="Main navigation">${navLinks}</nav>
+    </header>
+    <main>
+      <h1>${safeH1}</h1>
+      ${safeDesc ? `<p>${safeDesc}</p>` : ''}
+      ${parasHtml}
+      ${bodyHtml ? `<div>${bodyHtml}</div>` : ''}
+      ${faqsHtml}
+    </main>
+  </div>`;
 }
 
 export async function resolveSeoForPath(rawPath) {
